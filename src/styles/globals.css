@@ -1,0 +1,70 @@
+html { scroll-behavior: smooth; }
+body { background: #07080c; }
+
+::selection { background: #d4af7a; color: #07080c; }
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #07080c; }
+::-webkit-scrollbar-thumb { background: #2a2030; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #d4af7a; }
+
+/* Candle flame flicker */
+@keyframes flicker {
+  0%, 100% { transform: scale(1) rotate(-1deg); opacity: 1; filter: drop-shadow(0 0 8px #ffb347); }
+  25% { transform: scale(1.05, 0.95) rotate(1deg); opacity: 0.95; filter: drop-shadow(0 0 12px #ffd27a); }
+  50% { transform: scale(0.95, 1.05) rotate(-2deg); opacity: 0.92; filter: drop-shadow(0 0 6px #ff9a3c); }
+  75% { transform: scale(1.02, 0.98) rotate(1deg); opacity: 0.98; filter: drop-shadow(0 0 14px #ffd27a); }
+}
+.flame { animation: flicker 1.2s ease-in-out infinite; transform-origin: bottom center; }
+
+/* Soft pulse glow */
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 40px rgba(212,175,122,0.18), 0 0 80px rgba(212,175,122,0.08); }
+  50% { box-shadow: 0 0 60px rgba(212,175,122,0.32), 0 0 120px rgba(212,175,122,0.14); }
+}
+.pulse-glow { animation: pulseGlow 4s ease-in-out infinite; }
+
+/* Floating balloons */
+@keyframes floatY {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-24px) rotate(2deg); }
+}
+.float-y { animation: floatY 6s ease-in-out infinite; }
+
+/* Shimmer text */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.shimmer {
+  background: linear-gradient(90deg, #d4af7a 0%, #fff3d6 25%, #d4af7a 50%, #fff3d6 75%, #d4af7a 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 6s linear infinite;
+}
+
+/* Slow drift for particles fallback */
+@keyframes driftUp {
+  0% { transform: translateY(100vh) translateX(0) rotate(0); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(-10vh) translateX(40px) rotate(360deg); opacity: 0; }
+}
+
+/* Hangul vertical accent */
+.vertical-text {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  letter-spacing: 0.4em;
+}
+
+.glass {
+  background: linear-gradient(180deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.015) 100%);
+  border: 1px solid rgba(212,175,122,0.15);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.text-gold { color: #d4af7a; }
